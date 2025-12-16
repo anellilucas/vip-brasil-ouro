@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Parallax Effect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #cccccc;
+            overflow: hidden;
+        }
+
+        /* Simula o celular */
+        .phone-frame {
+            position: relative;
+            width: 360px;
+            height: 700px;
+            background-color: #007541;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        /* Header fixo no topo */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .header img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Container do parallax com máscara */
+        .parallax-container {
+            position: absolute;
+            top: 23%;
+            left: 0;
+            width: 18em;
+            height: 20em;
+            overflow: hidden;
+        }
+
+        /* Área de interação do parallax */
+        .parallax-scene {
+            margin-top: 30%;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .layer {
+            position: absolute;
+            transition: transform 0.2s ease-out;
+        }
+
+        .layer img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Ajustes específicos por layer */
+
+        #fundo1 {
+            transform-origin: center center;
+            scale: 1.1;
+            margin-top: 3em;
+            margin-left: -0.9em;
+        }
+
+        #fundo2 {
+            transform-origin: center center;
+            scale: 1.3;
+            margin-top: 5em;
+            margin-left: 7em;
+        }
+
+        #rapha {
+            transform-origin: center center;
+            scale: 0.7;
+        }
+
+        #cristo {
+            transform-origin: center center;
+            scale: 0.7;
+            margin-left: 8em;
+            margin-top: 9em;
+        }
+
+        #type {
+            transform-origin: center center;
+            scale: 0.8;
+            margin-top: 15em;
+        }
+
+        #roleta {
+            transform-origin: center center;
+            scale: 0.5;
+            margin-top: 8em;
+            margin-left: -3em;
+        }
+
+        h1 {
+            color: rgb(4, 104, 14);
+            font-size: 30px;
+            font-weight: bolder;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif ;
+            margin-top: 3em;
+            margin-left: 1em;
+            margin-right:2em;
+        }
+
+        h2 {
+            position: absolute;
+            color: rgb(129, 110, 22);
+            font-size: 70px;
+            font-weight: bolder;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif ;
+            margin-top: 7.5em;
+            margin-left: 1em;
+            margin-right:2em;
+        }
+        p {
+            color: rgb(4, 104, 14);
+            font-size: 14px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+
+        
+       
+
+        <!-- Header fixo -->
+        <div class="header">
+            <img src="header.png" alt="Header">
+        </div>
+
+     
+
+        
+        <!-- Container com máscara para o parallax -->
+        <div>
+            <div class="parallax-scene" id="scene">
+                <!-- Layer 1: Fundo (movimento leve) -->
+                <div class="layer" id="fundo1" data-speed="4.5">
+                    <img src="fundo-layer5.webp" alt="Background">
+                </div>
+
+                 <!-- Layer 1: Fundo (movimento leve) -->
+                <div class="layer" id="fundo2" data-speed="2">
+                    <img src="fundo1-layer4meio.webp" alt="Background">
+                </div>
+
+                <!-- Layer 3: Primeiro plano (movimento médio) -->
+                <div class="layer" id="cristo" data-speed="4">
+                    <img src="cristo-layer3.webp" alt="Man">
+                </div>
+
+                <!-- Layer 2: Primeiro plano (movimento médio) -->
+                <div class="layer" id="rapha" data-speed="6">
+                    <img src="rapha-layer4.webp" alt="Man">
+                </div>
+        
+                <!-- Layer 4: Overlay 1 (movimento forte) -->
+                <div class="layer" id="roleta" data-speed="12">
+                    <img src="roleta-layer2.webp" alt="Overlay 1">
+                </div>
+                
+                <!-- Layer 5: Overlay 1 (movimento forte) -->
+                <div class="layer" id="type" data-speed="2">
+                    <img src="type-layer1.webp" alt="Overlay 1">
+                </div>
+
+            </div>
+
+            
+        </div>
+
+
+    <script>
+        const layers = document.querySelectorAll('.layer');
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Parallax effect em toda a página
+        document.addEventListener('mousemove', (e) => {
+            
+            // Mouse position relative to window center
+            mouseX = (e.clientX - window.innerWidth / 2) / window.innerWidth;
+            mouseY = (e.clientY - window.innerHeight / 2) / window.innerHeight;
+
+            // Apply parallax to each layer
+            layers.forEach(layer => {
+                const speed = parseFloat(layer.getAttribute('data-speed'));
+                const moveX = mouseX * 55 * speed;
+                const moveY = mouseY * 55 * speed;
+                
+                layer.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
